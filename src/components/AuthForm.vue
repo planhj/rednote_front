@@ -32,7 +32,9 @@
             style="width: 100%"
           >
             <template #prefix>
-              <el-icon><User /></el-icon>
+              <el-icon>
+                <User />
+              </el-icon>
             </template>
           </el-input>
         </div>
@@ -46,7 +48,9 @@
             style="width: 100%"
           >
             <template #prefix>
-              <el-icon><Lock /></el-icon>
+              <el-icon>
+                <Lock />
+              </el-icon>
             </template>
           </el-input>
         </div>
@@ -73,7 +77,9 @@
             style="width: 100%"
           >
             <template #prefix>
-              <el-icon><User /></el-icon>
+              <el-icon>
+                <User />
+              </el-icon>
             </template>
           </el-input>
         </div>
@@ -87,7 +93,9 @@
             style="width: 100%"
           >
             <template #prefix>
-              <el-icon><Lock /></el-icon>
+              <el-icon>
+                <Lock />
+              </el-icon>
             </template>
           </el-input>
         </div>
@@ -101,7 +109,9 @@
             style="width: 100%"
           >
             <template #prefix>
-              <el-icon><Lock /></el-icon>
+              <el-icon>
+                <Lock />
+              </el-icon>
             </template>
           </el-input>
         </div>
@@ -118,7 +128,7 @@ import { loadSlim } from "tsparticles-slim";
 import request from "@/http/request";
 import { useRouter } from "vue-router";
 
-const router = useRouter()
+const router = useRouter();
 
 const particlesInit = async (engine) => {
   await loadSlim(engine);
@@ -257,17 +267,16 @@ async function submitForm() {
         username: username,
         password: password,
       });
-      console.log(res);
-      router.push('/home')
       if (res.data.code === 200) {
+        await router.push("/home/find");
         const token = res.data.data.token;
+        const role = res.data.data.role;
         localStorage.setItem("token", token);
+        localStorage.setItem('role',role );
         ElMessage({
-          message: "登录成功，跳转中...",
+          message: "登录成功",
           type: "success",
         });
-        location.href = "/home"; // 跳转到主页
-        
       } else {
         ElMessage({
           message: res.data.message || "登录失败",
@@ -286,19 +295,19 @@ async function submitForm() {
 
 <style scoped>
 .particles-bg {
-  position: fixed;
   top: 0;
   left: 0;
+  position: fixed;
   width: 100%;
   height: 100%;
   z-index: 0;
 }
+
 .auth-wrapper {
   width: 100vw;
   height: 100vh;
   position: relative;
   overflow: hidden;
-  display: flex;
   user-select: none;
   z-index: 1;
 }
@@ -311,14 +320,12 @@ async function submitForm() {
   height: 100vh;
   background: linear-gradient(135deg, #e8162e 0%, #f3403a 100%);
   color: white;
-  padding: 40px;
-  box-sizing: border-box;
 
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
-
   opacity: 1;
   transform: translateX(0);
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
@@ -333,10 +340,12 @@ async function submitForm() {
   font-size: 2.5rem;
   margin-bottom: 20px;
 }
+
 .welcome-panel p {
   font-size: 1.2rem;
   margin-bottom: 30px;
 }
+
 .welcome-panel button {
   align-self: center;
   padding: 14px 80px;
@@ -372,6 +381,7 @@ async function submitForm() {
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
   z-index: 20;
 }
+
 .form-panel1 {
   position: absolute;
   top: 50%;
@@ -389,6 +399,7 @@ async function submitForm() {
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
   z-index: 20;
 }
+
 .form-panel h3 {
   font-size: 2rem;
   margin-bottom: 30px;
@@ -415,6 +426,7 @@ input {
   outline: none;
   transition: border-color 0.3s;
 }
+
 input:focus {
   border-color: #0a0a0b;
 }
@@ -436,6 +448,7 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: #d52b4a;
 }
+
 .title-with-icon {
   display: flex;
   align-items: center;
